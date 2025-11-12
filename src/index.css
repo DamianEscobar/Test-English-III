@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Partículas estilo red neuronal */
+canvas {
+  pointer-events: none;
+}
+
+:root {
+  --particle-color: rgba(255,255,255,0.2);
+}
+
+@keyframes moveParticles {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(10px, 10px); }
+  100% { transform: translate(0,0); }
+}
+
+/* Generar partículas */
+canvas {
+  animation: moveParticles 20s linear infinite;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+}
