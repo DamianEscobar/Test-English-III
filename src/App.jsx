@@ -191,11 +191,11 @@ export default function RetroalimentacionIAApp() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Tu nombre"
-                className="px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/60 w-72"
+                className="px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-black placeholder-white/60 w-72"
               />
-              <button onClick={startIfValid} className="px-5 py-3 bg-gradient-to-r from-violet-500 to-cyan-500 rounded-lg text-white font-semibold shadow-lg hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300 active:scale-95">Continuar</button>
+              <button onClick={startIfValid} className="px-5 py-3 bg-gradient-to-r from-violet-100 to-cyan-500 rounded-lg text-white font-semibold shadow-lg hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300 active:scale-95">Continuar</button>
             </div>
-            <p className="text-sm text-white">Te deseo buena suerte.</p>
+            <p className="text-700 text-white">Te deseo buena suerte.</p>
           </div>
         ) : (
           <div className="space-y-6">
@@ -274,25 +274,6 @@ export default function RetroalimentacionIAApp() {
               </div>
               <div className="flex gap-2">
                 <button onClick={() => window.location.reload()} className="px-4 py-2 rounded bg-white/6 text-white">Reiniciar</button>
-                <button
-                  onClick={() => {
-                    const payload = { 
-                      name, 
-                      willGoingTo: willGoingToRes, 
-                      wasWere: wasWereRes 
-                    };
-                    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement("a");
-                    a.href = url;
-                    a.download = `${name || "respuestas"}_english_test.json`;
-                    a.click();
-                    URL.revokeObjectURL(url);
-                  }}
-                  className="px-4 py-2 rounded bg-gradient-to-r from-emerald-500 to-teal-400 text-white font-medium"
-                >
-                  Descargar respuestas (JSON)
-                </button>
               </div>
             </div>
           </div>
